@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site da Live</title>
+  <meta name="description" content="Site oficial da live com agenda, ranking, clipes e status automático da Twitch." />
+  <link rel="icon" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="scope-lines"></div>
+
+  <header class="site-header" id="header">
+    <nav class="navbar container">
+      <a class="brand" href="#top" aria-label="Início">
+        <span class="brand-mark">F</span>
+        <span class="brand-text" data-brand>FUNNY</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#agenda">Agenda</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#clips">Clipes</a>
+        <a href="#links">Links</a>
+        <a href="/admin.html" class="admin-link">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot" id="liveDot"></span><span id="liveStatus">Carregando status...</span></div>
+          <h1 id="heroTitle">Operação ao vivo</h1>
+          <p class="hero-description" id="heroDescription">Carregando informações da live...</p>
+          <div class="hero-actions">
+            <a class="btn primary" id="twitchButton" href="https://twitch.tv" target="_blank" rel="noreferrer">Assistir na Twitch</a>
+            <a class="btn ghost" href="#agenda">Ver agenda</a>
+          </div>
+          <div class="stats-grid">
+            <div><strong id="statFollowers">--</strong><span>seguidores</span></div>
+            <div><strong id="statHours">--</strong><span>horas ao vivo</span></div>
+            <div><strong id="statClips">--</strong><span>clipes</span></div>
+          </div>
+        </div>
+
+        <aside class="operation-card">
+          <div class="profile-wrap">
+            <img src="/assets/perfil-live.png" alt="Foto de perfil da live" />
+          </div>
+          <div class="card-status" id="cardStatus">OFFLINE</div>
+          <h2 id="streamTitle">Foco total na operação</h2>
+          <p id="streamSubtitle">Precisão no código, caos no clutch e o chat julgando tudo.</p>
+          <div class="info-list">
+            <div><span>Canal</span><strong id="channelName">--</strong></div>
+            <div><span>Categoria</span><strong id="gameName">--</strong></div>
+            <div><span>Viewers</span><strong id="viewerCount">--</strong></div>
+            <div><span>Início</span><strong id="startedAt">--</strong></div>
+          </div>
+          <button class="copy-pix" id="copyPix">Copiar Pix</button>
+          <small id="syncInfo">Painel + Twitch API</small>
+        </aside>
+      </div>
+    </section>
+
+    <section id="agenda" class="section-padding alt-section">
+      <div class="container">
+        <div class="section-head">
+          <span>AGENDA DA OPERAÇÃO</span>
+          <h2>Quando a live entra em campo</h2>
+          <p>Edite tudo pelo painel admin sem mexer no código.</p>
+        </div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </div>
+    </section>
+
+    <section id="ranking" class="section-padding">
+      <div class="container">
+        <div class="section-head">
+          <span>RANKING DOS VIEWERS</span>
+          <h2>Quem carrega o chat</h2>
+          <p>O placar soma mensagens, clipes, apoio e bônus. Pode atualizar automático pelo bot/API ou manual pelo painel.</p>
+        </div>
+        <div class="ranking-grid" id="rankingGrid"></div>
+      </div>
+    </section>
+
+    <section id="clips" class="section-padding alt-section">
+      <div class="container">
+        <div class="section-head">
+          <span>MELHORES MOMENTOS</span>
+          <h2>Clipes e vídeos</h2>
+          <p>Jogue seus melhores momentos aqui ou deixe o painel puxar dados da Twitch quando configurado.</p>
+        </div>
+        <div class="cards-grid" id="clipsGrid"></div>
+        <div class="cards-grid videos-grid" id="videosGrid"></div>
+      </div>
+    </section>
+
+    <section id="links" class="section-padding">
+      <div class="container">
+        <div class="section-head">
+          <span>BASE DA COMUNIDADE</span>
+          <h2>Links importantes</h2>
+          <p>Twitch, Discord, YouTube, Instagram, Pix e tudo que fortalece a live.</p>
+        </div>
+        <div class="links-grid" id="linksGrid"></div>
+      </div>
+    </section>
+
+    <section class="section-padding alt-section">
+      <div class="container">
+        <div class="section-head">
+          <span>LOG DA LIVE</span>
+          <h2>Últimos eventos</h2>
+          <p>Mensagens do chat, follows, subs, resgates ou mudanças feitas pelo painel aparecem aqui.</p>
+        </div>
+        <div class="events-list" id="eventsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <span data-brand>FUNNY</span>
+      <p>Foco • Disciplina • Precisão • Vitória</p>
+      <a href="/admin.html">Painel admin</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

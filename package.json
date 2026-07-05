@@ -1,0 +1,21 @@
+{
+  "name": "site-live-twitch-pro-admin-api",
+  "version": "1.0.0",
+  "description": "Site da live com painel admin, API Twitch, ranking automático e EventSub.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.19.2",
+    "tmi.js": "^1.8.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

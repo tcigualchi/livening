@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "updatedAt": "2026-07-05T00:00:00.000Z",
+  "settings": {
+    "streamerName": "Funny",
+    "brandTitle": "FUNNY",
+    "twitchChannel": "joaogualchi21",
+    "pixKey": "seu-pix-aqui",
+    "heroTitle": "Operação ao vivo",
+    "streamTitle": "Foco total na operação",
+    "streamSubtitle": "Precisão no código, caos no clutch e o chat julgando tudo.",
+    "heroDescription": "Live de CS2, programação e jogos com estética tática: foco, disciplina, precisão, vitória e aquele caos que só acontece ao vivo.",
+    "currentGame": "Counter-Strike 2 + Programação",
+    "isLiveManual": false,
+    "tagline": "FOCO • DISCIPLINA • PRECISÃO • VITÓRIA",
+    "ctaPrimaryLabel": "Assistir na Twitch",
+    "ctaSecondaryLabel": "Ver agenda"
+  },
+  "stats": {
+    "followers": "1.2K",
+    "hoursLive": "380h",
+    "clips": "42"
+  },
+  "schedule": [
+    { "id": "sch_seg", "day": "Segunda", "time": "20:00", "title": "Live coding", "description": "Programando projetos da live, lapidando o site e transformando bug em conteúdo.", "enabled": true },
+    { "id": "sch_qua", "day": "Quarta", "time": "20:30", "title": "CS2", "description": "Foco no clutch, disciplina na call, precisão quando a mira resolve colaborar.", "enabled": true },
+    { "id": "sch_sex", "day": "Sexta", "time": "21:00", "title": "Jogos variados", "description": "O chat escolhe o caos: desafios, gameplay duvidosa e risada garantida.", "enabled": true },
+    { "id": "sch_dom", "day": "Domingo", "time": "19:30", "title": "RDR2 / História", "description": "Gameplay bonita, história pesada e decisões que provavelmente vão dar ruim.", "enabled": true }
+  ],
+  "links": [
+    { "id": "lnk_twitch", "title": "Twitch", "description": "Assista às lives ao vivo e mande um salve no chat.", "url": "https://twitch.tv/joaogualchi21", "icon": "🎯" },
+    { "id": "lnk_discord", "title": "Discord", "description": "Entre na comunidade, jogue junto e acompanhe os projetos.", "url": "https://discord.gg/seuconvite", "icon": "💬" },
+    { "id": "lnk_youtube", "title": "YouTube", "description": "Cortes, VODs, melhores momentos e clipes absurdos.", "url": "https://youtube.com/@seucanal", "icon": "▶️" },
+    { "id": "lnk_insta", "title": "Instagram", "description": "Bastidores, avisos de live e posts da comunidade.", "url": "https://instagram.com/seuusuario", "icon": "📸" }
+  ],
+  "clips": [
+    { "id": "clp_1", "title": "O clutch que ninguém esperava", "description": "Aquele round em que tudo parecia perdido, mas a precisão apareceu no último segundo.", "game": "CS2", "views": "1.8K views", "url": "https://twitch.tv/joaogualchi21" },
+    { "id": "clp_2", "title": "A mira acordou do nada", "description": "Um momento raro de foco, disciplina e uma bala que salvou a operação.", "game": "CS2", "views": "970 views", "url": "https://twitch.tv/joaogualchi21" },
+    { "id": "clp_3", "title": "Buguei o código e o chat junto", "description": "Live coding sincera: erro vermelho, café, risada e deploy na coragem.", "game": "Programação", "views": "1.3K views", "url": "https://twitch.tv/joaogualchi21" }
+  ],
+  "videos": [
+    { "id": "vid_1", "title": "Criando meu site da live ao vivo", "description": "Projeto completo com ranking, agenda, clipes e status.", "url": "https://twitch.tv/joaogualchi21/videos", "tag": "Programação" },
+    { "id": "vid_2", "title": "CS2: foco, disciplina e mira suspeita", "description": "Melhores momentos da live com jogadas boas e decisões ruins.", "url": "https://twitch.tv/joaogualchi21/videos", "tag": "CS2" }
+  ],
+  "ranking": [
+    { "id": "usr_1", "name": "ChatLendario", "badge": "MVP do chat", "chat": 420, "clips": 8, "support": 6, "bonus": 300 },
+    { "id": "usr_2", "name": "AWPDoCaos", "badge": "Rei dos clipes", "chat": 260, "clips": 14, "support": 3, "bonus": 200 },
+    { "id": "usr_3", "name": "MiraTorta", "badge": "Sempre presente", "chat": 510, "clips": 2, "support": 1, "bonus": 100 },
+    { "id": "usr_4", "name": "SemFlashAmigo", "badge": "Fortalece demais", "chat": 190, "clips": 5, "support": 7, "bonus": 150 }
+  ],
+  "events": [],
+  "twitch": {
+    "enabled": true,
+    "broadcasterId": "",
+    "lastSyncAt": null,
+    "live": false,
+    "title": "",
+    "gameName": "",
+    "viewerCount": 0,
+    "startedAt": null,
+    "thumbnailUrl": "",
+    "lastEventSubSetupAt": null,
+    "subscriptions": []
+  },
+  "twitchAuth": null
+}

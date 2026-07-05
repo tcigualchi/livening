@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel Admin • Site da Live</title>
+  <link rel="icon" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+  <div class="noise"></div>
+  <div class="scope-lines"></div>
+
+  <main class="admin-shell">
+    <section class="login-card" id="loginCard">
+      <div class="brand big-brand"><span class="brand-mark">F</span><span>Painel da live</span></div>
+      <h1>Entrar na operação</h1>
+      <p>Use a senha definida no arquivo <code>.env</code> em <code>ADMIN_PASSWORD</code>.</p>
+      <form id="loginForm">
+        <input type="password" id="passwordInput" placeholder="Senha do admin" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">Entrar</button>
+      </form>
+      <a href="/" class="back-home">Voltar para o site</a>
+    </section>
+
+    <section class="admin-panel hidden" id="adminPanel">
+      <aside class="admin-sidebar">
+        <div class="brand"><span class="brand-mark">F</span><span>Admin</span></div>
+        <button data-tab="dashboard" class="tab-btn active">Dashboard</button>
+        <button data-tab="settings" class="tab-btn">Informações</button>
+        <button data-tab="schedule" class="tab-btn">Agenda</button>
+        <button data-tab="ranking" class="tab-btn">Ranking</button>
+        <button data-tab="links" class="tab-btn">Links</button>
+        <button data-tab="clips" class="tab-btn">Clipes</button>
+        <button data-tab="videos" class="tab-btn">Vídeos</button>
+        <button data-tab="twitch" class="tab-btn">Twitch/API</button>
+        <button data-tab="events" class="tab-btn">Eventos</button>
+        <div class="sidebar-actions">
+          <a href="/" class="btn ghost small">Ver site</a>
+          <button id="logoutBtn" class="btn ghost small">Sair</button>
+        </div>
+      </aside>
+
+      <div class="admin-content">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow no-margin">PAINEL ADMIN</span>
+            <h1 id="adminTitle">Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn ghost" id="reloadBtn">Recarregar</button>
+            <button class="btn primary" id="saveBtn">Salvar alterações</button>
+          </div>
+        </div>
+
+        <section class="tab-page active" id="tab-dashboard">
+          <div class="admin-cards" id="dashboardCards"></div>
+          <div class="admin-card wide">
+            <h2>Atalhos rápidos</h2>
+            <div class="quick-grid">
+              <button class="btn ghost" data-tab-jump="schedule">Editar agenda</button>
+              <button class="btn ghost" data-tab-jump="ranking">Somar pontos</button>
+              <button class="btn ghost" data-tab-jump="twitch">Conectar Twitch</button>
+              <button class="btn ghost" id="exportBtn">Exportar backup JSON</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-settings">
+          <div class="admin-card wide">
+            <h2>Informações principais do site</h2>
+            <div class="form-grid" id="settingsForm"></div>
+          </div>
+          <div class="admin-card wide">
+            <h2>Estatísticas manuais</h2>
+            <div class="form-grid" id="statsForm"></div>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-schedule">
+          <div class="section-tools"><h2>Agenda da live</h2><button class="btn ghost" id="addSchedule">Adicionar horário</button></div>
+          <div class="editor-list" id="scheduleEditor"></div>
+        </section>
+
+        <section class="tab-page" id="tab-ranking">
+          <div class="admin-card wide">
+            <h2>Adicionar ou pontuar viewer</h2>
+            <div class="quick-rank-form">
+              <input id="quickViewerName" placeholder="Nome do viewer" />
+              <button class="btn ghost" data-rank-action="chat">+ Chat</button>
+              <button class="btn ghost" data-rank-action="clip">+ Clipe</button>
+              <button class="btn ghost" data-rank-action="support">+ Apoio</button>
+              <button class="btn primary" data-rank-action="bonus">+100 bônus</button>
+            </div>
+            <p class="muted">Comandos do bot: <code>!clip</code>, <code>!clipado</code>, <code>!apoio</code>, <code>!fortaleceu</code>.</p>
+          </div>
+          <div class="section-tools"><h2>Ranking completo</h2><button class="btn ghost" id="addRanking">Adicionar viewer manual</button></div>
+          <div class="editor-list" id="rankingEditor"></div>
+        </section>
+
+        <section class="tab-page" id="tab-links">
+          <div class="section-tools"><h2>Links do site</h2><button class="btn ghost" id="addLink">Adicionar link</button></div>
+          <div class="editor-list" id="linksEditor"></div>
+        </section>
+
+        <section class="tab-page" id="tab-clips">
+          <div class="section-tools"><h2>Clipes destacados</h2><button class="btn ghost" id="addClip">Adicionar clipe</button></div>
+          <div class="editor-list" id="clipsEditor"></div>
+        </section>
+
+        <section class="tab-page" id="tab-videos">
+          <div class="section-tools"><h2>Últimos vídeos</h2><button class="btn ghost" id="addVideo">Adicionar vídeo</button></div>
+          <div class="editor-list" id="videosEditor"></div>
+        </section>
+
+        <section class="tab-page" id="tab-twitch">
+          <div class="admin-card wide">
+            <h2>Integração com Twitch</h2>
+            <div class="twitch-status" id="twitchStatus"></div>
+            <div class="quick-grid">
+              <a class="btn primary" href="/auth/twitch/start">Conectar minha Twitch</a>
+              <button class="btn ghost" id="syncTwitchBtn">Sincronizar status agora</button>
+              <button class="btn ghost" id="eventSubBtn">Criar EventSub</button>
+            </div>
+            <p class="muted">Para ranking automático de chat, o bot precisa estar configurado no <code>.env</code>. Para follows/subs/bits/pontos do canal, conecte a Twitch e crie as inscrições EventSub.</p>
+          </div>
+          <div class="admin-card wide">
+            <h2>Resultado da última ação</h2>
+            <pre class="log-box" id="twitchLog">Nada executado ainda.</pre>
+          </div>
+        </section>
+
+        <section class="tab-page" id="tab-events">
+          <div class="admin-card wide">
+            <h2>Eventos recentes</h2>
+            <div class="events-list admin-events" id="adminEvents"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
